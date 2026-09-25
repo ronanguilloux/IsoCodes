@@ -38,12 +38,11 @@ class Ssn implements IsoCodeInterface
             return false;
         }
 
-        $forbidden = [
-            '078-051-120', // Woolworth Wallet Fiasco
-            '219-099-999',  // Was used in an ad by the Social Security Administration
-        ];
-
-        if (in_array($ssn, $forbidden)) {
+        $digits = str_replace('-', '', $ssn);
+        if (in_array($digits, [
+            '078051120', // Woolworth Wallet Fiasco, 078-05-1120
+            '219099999', // Social Security Administration advertisement, 219-09-9999
+        ], true)) {
             return false;
         }
 
