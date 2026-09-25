@@ -22,8 +22,11 @@ class StructuredCommunication implements IsoCodeInterface
 
         $sequences = substr($structure, 0, 10);
         $key = substr($structure, -2);
-        $control = $sequences % 97; // final control must be a 2-digits:
-        $control = (1 < strlen($control)) ? $control : sprintf('0%d', $control);
+        $control = $sequences % 97;
+        if (0 === $control) {
+            $control = 97;
+        }
+        $control = sprintf('%02d', $control);
 
         return $key === $control;
     }
