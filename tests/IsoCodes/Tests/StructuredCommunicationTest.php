@@ -15,12 +15,15 @@ class StructuredCommunicationTest extends AbstractIsoCodeInterfaceTest
             [101327481006],
             ['101327481006'],
             ['123456789002'],
+            ['000000000097'],
+            ['000000001010'],
         ];
     }
 
     public static function getInvalidValues()
     {
         return [
+            ['000000000000'],
             ['12345678902'],
             [12345678902],
             [123456789020],
