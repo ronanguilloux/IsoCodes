@@ -25,6 +25,7 @@ class ImeiTest extends AbstractIsoCodeInterfaceTest
     {
         return [
             ['35.209900.176148.1'],     // dot hyphens are not OK
+            ['49A154203237518'],        // a letter in place of a zero
             ['490154203237517'],        // bad checksum digit
             ['12345678901234'],         // only 14 chars found
             ['35-209900-176148-2B'],    // IMEISV but containing letters

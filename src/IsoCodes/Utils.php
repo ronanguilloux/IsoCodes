@@ -28,7 +28,7 @@ class Utils
     public static function luhn($value, int $length, $hyphens): bool
     {
         $value = self::unDecorate($value, $hyphens);
-        if (strlen($value) !== $length) {
+        if (strlen($value) !== $length || ! ctype_digit($value)) {
             return false;
         }
 
