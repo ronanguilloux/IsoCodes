@@ -24,6 +24,7 @@ class AbnTest extends AbstractIsoCodeInterfaceTest
     {
         return [
             ['51 824 753 557'],
+            ['01 824 753 556'],  // starts with 0
         ];
     }
 }
