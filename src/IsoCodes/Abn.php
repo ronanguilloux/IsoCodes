@@ -26,7 +26,8 @@ class Abn implements IsoCodeInterface
         $sum = 0;
         $abn = preg_replace('/[^0-9]/', '', $abn);
         $abn = Utils::unDecorate($abn, [' ']);
-        if (11 !== mb_strlen($abn)) {
+        // The first two digits are check digits from 10 to 99, so an ABN never starts with 0
+        if (11 !== mb_strlen($abn) || '0' === $abn[0]) {
             return false;
         }
         $abn[0] = ((int) $abn[0] - 1); // Subtract one from first digit
