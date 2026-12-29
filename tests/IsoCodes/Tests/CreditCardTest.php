@@ -36,6 +36,7 @@ class CreditCardTest extends AbstractIsoCodeInterfaceTest
     public static function getInvalidValues()
     {
         return [
+            ['4A00000000000002'],
             ['ABCDEFJHIGK'],
             ['abcdefghijk'],
             ['CE1EL2LLFFF'],
