@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Unreleased
+
+- CI runs on PHP 8.2, 8.3, 8.4, 8.5 and 8.6.
+- Dev: PHPUnit 11.
+
 ## 2.5.0
 
 ### New validators
