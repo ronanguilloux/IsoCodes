@@ -154,22 +154,19 @@ $ composer require ronanguilloux/isocodes
 
 ## Wrappers
 
-### With Symfony Validator
-
-Install [Soullivaneuh/IsoCodesValidator](https://github.com/Soullivaneuh/IsoCodesValidator)
-to get IsoCodes working as Validator for **Symfony** and **Silex**.
-
-### With CakePHP 3
-
-Install [gourmet/validation](https://github.com/gourmet/validation)
-to get IsoCodes working with **CakePHP 3** as a validator.
-
 ### With Laravel
 
-Install [pixelpeter/laravel5-isocodes-validation](https://github.com/pixelpeter/laravel5-isocodes-validation)
-to get IsoCodes working with **Laravel 5** as a validator.
 Install [pixelpeter/laravel-isocodes-validation](https://github.com/pixelpeter/laravel-isocodes-validation)
-to get IsoCodes working with **Laravel 10+** as a validator.
+to use IsoCodes as validation rules in **Laravel 12 and 13**.
+
+### With Symfony
+
+Install [sllh/iso-codes-validator](https://github.com/Soullivaneuh/IsoCodesValidator)
+to use IsoCodes as constraints in **Symfony 4.4 and 5.x**. It does not support Symfony 6 or later.
+
+### With any other framework
+
+No wrapper needed: call the static `validate()` method from your own validation rule, e.g. `Iban::validate($value)`.
 
 ## Supported PHP versions
 
