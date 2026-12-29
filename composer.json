@@ -83,9 +83,8 @@
         "phpstan/phpstan": "^2.1"
     },
     "suggest": {
-        "sllh/iso-codes-validator": "For Symfony or Silex integration with ease",
-        "gourmet/validation": "For CakePHP 3 integration",
-        "pixelpeter/laravel5-isocodes-validation": "For Laravel 5 integration"
+        "pixelpeter/laravel-isocodes-validation": "For Laravel 12 and 13 integration",
+        "sllh/iso-codes-validator": "For Symfony 4.4 and 5.x integration"
     },
     "autoload": {
         "psr-0": {
