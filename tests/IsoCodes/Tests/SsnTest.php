@@ -32,7 +32,11 @@ class SsnTest extends AbstractIsoCodeInterfaceTest
             ['666-45-67890'],
             ['998-45-67890'],
             ['078-051-120'], // Woolworth Wallet Fiasco
+            ['078-05-1120'],
+            ['078051120'],
             ['219-099-999'],  // Was used in an ad by the Social Security Administration
+            ['219-09-9999'],
+            ['219099999'],
         ];
     }
 }
