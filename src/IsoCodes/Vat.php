@@ -37,8 +37,8 @@ class Vat implements IsoCodeInterface
         'GB' => '\d{9}|\d{12}|(GD|HA)\d{3}',
         'HU' => '\d{8}',
 
-        // IE: Seven digits and one last letter or six digits and two letters (second & last)
-        'IE' => '\d{7}[A-Z]|\d[A-Z]\d{5}[A-Z]',
+        // IE: Seven digits and one or two last letters or six digits and two letters (second & last)
+        'IE' => '\d{7}[A-Z]{1,2}|\d[A-Z]\d{5}[A-Z]',
 
         'IT' => '\d{11}',
         'LT' => '(\d{9}|\d{12})',
@@ -94,7 +94,7 @@ class Vat implements IsoCodeInterface
         }
 
         $vat = substr($vat, 2);
-        if (0 === preg_match('/^'.self::$patterns[$countryCode].'$/', $vat)) {
+        if (0 === preg_match('/^(?:'.self::$patterns[$countryCode].')$/D', $vat)) {
             return false;
         }
 
