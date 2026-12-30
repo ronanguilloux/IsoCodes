@@ -30,7 +30,8 @@ class Grai extends Gtin13 implements IsoCodeInterface
             return false;
         }
         $gtin13 = substr($grai, 0, 13);
-        if (! ctype_alnum(substr($grai, 13, strlen($grai)))) {
+        $serial = substr($grai, 13);
+        if ('' !== $serial && ! ctype_alnum($serial)) {
             return false;
         }
 
