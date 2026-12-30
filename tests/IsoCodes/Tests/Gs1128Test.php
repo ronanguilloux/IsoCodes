@@ -43,6 +43,13 @@ class Gs1128Test extends AbstractIsoCodeTest
 
             // 5. Purchase Order (AI 400)
             ['(400)ORDER12345'],
+            // Day 00: only the month is specified
+            ['(01)01234567890128(17)251200'],
+            ['010123456789012817251200'],
+            // FNC1 separator (GS) after a variable length AI
+            ["10BATCH123\x1d17220101"],
+            ["010123456789012810BATCH123\x1d3710\x1d17251231"],
+            ["10BATCH123\x1d"],
         ];
     }
 
@@ -57,6 +64,12 @@ class Gs1128Test extends AbstractIsoCodeTest
             ['(01)01234567890128(15)250230'], // Feb 30 invalid
             ['(00)001234560000000019'], // Bad SSCC checksum (Valid is 8)
             ['(01)01234567890123'],     // Bad GTIN checksum
+            ['(02)01234567890123(37)10'], // Bad GTIN checksum of the contained items
+            ['(01)01234567890128(15)250030'], // Month 00
+            ['(01)01234567890128(15)251300'], // Month 13 without a day
+            ["10BATCH123\x1d17251332"], // Month 13 after the FNC1 separator
+            ["10BATCH123\x1d0101234567890123"], // Bad GTIN checksum after the FNC1 separator
+            ["10\x1d17251231"], // Empty batch
             [str_repeat('1', 50)],      // Too long (>48)
             ['(10)TOO_LONG_FOR_BATCH_NUMBER_OVER_20_CHARS_XXXX'], // >20 for AI 10
             ['(10)000000'], // Batch cannot be all zeros
