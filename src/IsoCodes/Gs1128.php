@@ -117,7 +117,8 @@ class Gs1128 implements IsoCodeInterface
                     // Simple heuristic for now: check if FNC1 exists? User did not allow special chars in prompt specs easily.
                     // Let's assume standard behavior: fixed length takes priority.
 
-                    $len = min(strlen($remaining), $def['len']);
+                    // Variable length ends at the FNC1 separator, sent by scanners as GS (\x1d).
+                    $len = min(strcspn($remaining, "\x1d"), $def['len']);
                     $value = substr($remaining, 0, $len);
                     $remaining = substr($remaining, $len);
                 } else {
@@ -128,6 +129,10 @@ class Gs1128 implements IsoCodeInterface
                     $value = substr($remaining, 0, $def['len']);
                     $remaining = substr($remaining, $def['len']);
                 }
+                if (0 === strpos($remaining, "\x1d")) {
+                    $remaining = substr($remaining, 1);
+                }
+
                 $parts[] = ['ai' => $ai, 'value' => $value];
             }
         }
@@ -143,7 +148,7 @@ class Gs1128 implements IsoCodeInterface
             $def = self::AIS[$ai];
 
             // 1. Check Length
-            if (strlen($val) > $def['len']) {
+            if ('' === $val || strlen($val) > $def['len']) {
                 return false;
             }
             if (! $def['var'] && strlen($val) !== $def['len']) {
@@ -167,18 +172,18 @@ class Gs1128 implements IsoCodeInterface
                 if (! Sscc::validate($val)) {
                     return false;
                 }
-            } elseif ('01' === $ai) {
+            } elseif ('01' === $ai || '02' === $ai) {
                 // GTIN
                 if (! Gtin::check($val, 14)) {
                     return false;
                 }
             } elseif ('d' === $def['type']) {
-                // Date YYMMDD
+                // Date YYMMDD, where DD is 00 if the day is not specified
                 $y = (int) substr($val, 0, 2);
                 $m = (int) substr($val, 2, 2);
                 $d = (int) substr($val, 4, 2);
 
-                if (! checkdate($m, $d, 2000 + $y)) {
+                if (! checkdate($m, 0 === $d ? 1 : $d, 2000 + $y)) {
                     return false;
                 }
             }
