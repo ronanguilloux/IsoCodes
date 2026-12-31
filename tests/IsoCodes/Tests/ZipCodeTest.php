@@ -69,6 +69,7 @@ class ZipCodeTest extends AbstractIsoCodeTest
             ['GIR 0AA', 'GB'], // UK, Girobank/Santander (quirk)
             ['BFPO 23', 'GB'], // UK, BFPO (quirk)
             ['bfpo 23', 'GB', true],
+            ['BF1 0AB', 'GB'], // UK, BFPO 16 (postcode for online shops)
 
             ['33901', 'AG'],
             ['-7151', 'AQ'],
@@ -78,6 +79,23 @@ class ZipCodeTest extends AbstractIsoCodeTest
             ['P3600700', 'PS'],
             ['600-699', 'PS'],
             ['Harare', 'ZW'],
+
+            ['3759914', 'EG'], // Egypt, 7 digits
+            ['11511', 'EG'], // Egypt, old code
+            ['120209', 'KH'], // Cambodia, Phnom Penh (6 digits)
+            ['12000', 'KH'], // Cambodia, old code
+            ['Z00Y5M7', 'KZ'], // Kazakhstan, Astana (new code)
+            ['010013', 'KZ'], // Kazakhstan, Astana (old code, still in use)
+            ['9498', 'LI'], // Liechtenstein, Planken
+            ['001218', 'PY'], // Paraguay, Asunción (6 digits)
+            ['1209', 'PY'], // Paraguay, old code
+            ['2201', 'SV'], // El Salvador, Santa Ana
+            ['CP 2201', 'SV'],
+            ['100', 'TW'], // Taiwan, Taipei
+            ['10001', 'TW'], // Taiwan, old 3+2 code
+            ['813000', 'TW'], // Taiwan, Kaohsiung (3+3 code)
+            ['11517', 'VN'], // Vietnam, Hanoi (5 digits)
+            ['100000', 'VN'], // Vietnam, old code
         ];
     }
 
@@ -196,6 +214,15 @@ class ZipCodeTest extends AbstractIsoCodeTest
             ['7151', 'AQ'],
             ['01111', 'BF'],
             ['NRU69', 'NR'],
+
+            ['375991', 'EG'],
+            ['1202', 'KH'],
+            ['Z00Y5M', 'KZ'],
+            ['9499', 'LI'],
+            ['00121', 'PY'],
+            ['220', 'SV'],
+            ['1000', 'TW'],
+            ['1151', 'VN'],
         ];
     }
 
