@@ -19,6 +19,10 @@ class Ismn extends Gtin13 implements IsoCodeInterface
      */
     public static function validate($ean13)
     {
+        if (! str_starts_with(self::unDecorate($ean13), '9790')) {
+            return false;
+        }
+
         return parent::check($ean13, 13);
     }
 }
