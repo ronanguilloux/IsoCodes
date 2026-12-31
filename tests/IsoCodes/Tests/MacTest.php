@@ -33,6 +33,10 @@ class MacTest extends AbstractIsoCodeInterfaceTest
             ['01-2d-4c-EF-89-ab'],      // Mixed cases are not allowed
             ['01-2d-4C-ef-89-ab'],      // Mixed cases are not allowed
             ['01-2dc-4c-ef-89-ab'],     // Only 2 digits per group
+            ['01:2D:4C:EF:89:ZZ'],      // Only hexadecimal digits, last group included
+            ['01:2d:4c:ef:89:zz'],      // Only hexadecimal digits, last group included
+            ['01-2D-4C-EF-89-5O'],      // Letter O instead of zero
+            ['01-2d-4c-ef-89-5o'],      // Letter O instead of zero
         ];
     }
 }
