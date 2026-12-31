@@ -31,6 +31,10 @@ class IsmnTest extends AbstractIsoCodeInterfaceTest
             ['979-0-060-11561-4'],  // bad check digit
             ['979-0-9016791-5'],    // missing digit
             ['979.0.9016791.7.7'],  // bad dot hyphen
+            ['978-3-16-148410-0'],  // ISBN
+            ['979-10-90636-07-1'],  // ISBN, 979-1 prefix
+            ['979-8-88645-174-0'],  // ISBN, 979-8 prefix
+            ['4719512002889'],      // EAN-13 of another product
         ];
     }
 }
